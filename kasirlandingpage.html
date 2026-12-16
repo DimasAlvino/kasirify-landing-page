@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasirify — Minimalist Capsule POS Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Kasirify Color Tokens */
+      --primary: #2557F6;
+      --primary-dark: #1A3FB8;
+      --primary-soft: #EBF0FF;
+      --primary-muted: #DDE4FC;
+      --amber: #FACC15;
+      --amber-soft: #FEF3C7;
+      --orange: #EA580C;
+      --bg-canvas: #EBF0FF;
+      --surface: #FFFFFF;
+      --text-main: #111827;
+      --text-muted: #9CA3AF;
+      --text-sub: #6B7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .showcase-header {
+      text-align: center;
+      margin-bottom: 36px;
+      max-width: 640px;
+    }
+
+    .showcase-header span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--surface);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .showcase-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* 3-Screen Showcase Layout matching reference image */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 340px));
+      gap: 32px;
+      justify-content: center;
+      width: 100%;
+      max-width: 1140px;
+    }
+
+    .device-frame {
+      background: var(--surface);
+      border-radius: 36px;
+      padding: 28px 24px;
+      min-height: 660px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(37, 87, 246, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal Top Bar */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      z-index: 2;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Screen 1: Catalog / POS Menu */
+    .hero-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .dot {
+      color: var(--orange);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 26px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-item {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+      border: none;
+      background: none;
+    }
+
+    .tab-item.active {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* Pill / Capsule Cards Row */
+    .capsule-track {
+      display: flex;
+      gap: 16px;
+      margin-right: -40px;
+      padding-bottom: 20px;
+    }
+
+    .capsule-card {
+      width: 175px;
+      min-width: 175px;
+      height: 360px;
+      border-radius: 999px;
+      padding: 24px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+
+    .capsule-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Active Primary Blue Capsule */
+    .capsule-card.primary {
+      background: linear-gradient(180deg, #3B6AF8 0%, #2557F6 100%);
+      color: #FFFFFF;
+    }
+
+    /* Secondary Soft Blue Capsule */
+    .capsule-card.secondary {
+      background: var(--primary-soft);
+      color: var(--text-main);
+    }
+
+    .product-visual {
+      width: 120px;
+      height: 120px;
+      margin: 6px auto 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFFBEB, #FDE68A 65%, #D97706 100%);
+      box-shadow: 0 14px 24px rgba(17, 24, 39, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #78350F;
+      text-align: center;
+      padding: 12px;
+      position: relative;
+    }
+
+    .capsule-card.secondary .product-visual {
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #DDE4FC 75%, #93C5FD 100%);
+      color: var(--primary-dark);
+      box-shadow: 0 10px 20px rgba(37, 87, 246, 0.12);
+    }
+
+    .quick-add {
+      position: absolute;
+      right: 14px;
+      top: 126px;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .capsule-info {
+      text-align: left;
+      padding: 0 6px;
+    }
+
+    .dots-indicator {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .dots-indicator span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .dots-indicator span.on {
+      background: #FFFFFF;
+    }
+
+    .capsule-card.secondary .dots-indicator span {
+      background: var(--primary-muted);
+    }
+    .capsule-card.secondary .dots-indicator span.on {
+      background: var(--primary);
+    }
+
+    .item-category {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    .item-name {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .item-price {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    /* Floating Cart Button */
+    .fab-cart {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(26, 63, 184, 0.35);
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .fab-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: var(--text-main);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Screen 2: Minimalist Detail View */
+    .detail-hero {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      margin: 4px auto 28px;
+      background: radial-gradient(circle at 35% 30%, #FFFBEB 0%, #FDE68A 55%, #F59E0B 100%);
+      box-shadow: 0 22px 40px rgba(37, 87, 246, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #78350F;
+      font-weight: 800;
+    }
+
+    .detail-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 8px 0 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 18px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .detail-desc {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-sub);
+      margin-bottom: 28px;
+    }
+
+    .btn-add-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: none;
+      padding: 13px 22px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+      transition: 0.2s;
+    }
+
+    .btn-add-soft:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Screen 3: Geometric Minimal Drawer / Sidebar */
+    .geo-circle-top {
+      position: absolute;
+      top: -60px;
+      right: -55px;
+      width: 245px;
+      height: 245px;
+      border-radius: 50%;
+      background: var(--primary);
+      z-index: 1;
+    }
+
+    .geo-circle-bottom {
+      position: absolute;
+      bottom: -45px;
+      right: 18px;
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      z-index: 1;
+    }
+
+    .drawer-list {
+      list-style: none;
+      margin-top: 76px;
+      padding-left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 2;
+    }
+
+    .drawer-list li {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .drawer-list li:hover,
+    .drawer-list li.active {
+      color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      padding-left: 12px;
+      padding-bottom: 16px;
+      z-index: 2;
+    }
+
+    .drawer-footer a {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="showcase-header">
+    <span>Kasirify • Minimalist Capsule Reference</span>
+    <h1>Adaptasi Warna Kasirify ke Gaya Minimalist</h1>
+  </div>
+
+  <div class="screens-grid">
+
+    <!-- SCREEN 1: KATALOG KASIR KAPSUL -->
+    <div class="device-frame">
+      <div class="top-nav">
+        <div style="font-size: 11px; font-weight: 700; color: var(--orange);">● BUKA • SURABAYA</div>
+        <button class="icon-btn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="5" y1="9" x2="19" y2="9"></line>
+            <line x1="9" y1="15" x2="19" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+
+      <h2 class="hero-title">Kasirify<br>Menu<span class="dot">.</span></h2>
+
+      <div class="category-tabs">
+        <button class="tab-item active">Kopi</button>
+        <button class="tab-item">Non-Kopi</button>
+        <button class="tab-item">Pastry</button>
+        <button class="tab-item">Bundling</button>
+      </div>
+
+      <div class="capsule-track">
+        <!-- Kartu Kapsul Utama (Royal Blue Kasirify) -->
+        <div class="capsule-card primary">
+          <div class="product-visual">ICED<br>AREN</div>
+          <button class="quick-add" title="Tambah ke pesanan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="12" y1="11" x2="12" y2="17"></line>
+              <line x1="9" y1="14" x2="15" y2="14"></line>
+            </svg>
+          </button>
+
+          <div class="capsule-info">
+            <div class="dots-indicator">
+              <span class="on"></span><span></span><span></span><span></span>
+            </div>
+            <div class="item-category">Signature</div>
+            <div class="item-name">Kopi Susu<br>Gula Aren</div>
+            <div class="item-price">1 Cup / Rp 18.000</div>
+          </div>
+        </div>
+
+        <!-- Kartu Kapsul Sekunder (Soft Blue Kasirify) -->
+        <div class="capsule-card secondary">
+          <div class="product-visual">COLD<br>BREW</div>
+          <div class="capsule-info">
+            <div class="dots-indicator">
+              <span class="on"></span><span></span><span></span>
+            </div>
+            <div class="item-category">Classic</div>
+            <div class="item-name">Matcha<br>Oat Latte</div>
+            <div class="item-price">1 Cup / Rp 22.000</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="fab-cart" title="Lihat Keranjang">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="fab-badge">2</span>
+      </button>
+    </div>
+
+    <!-- SCREEN 2: DETAIL PRODUK & MARGIN MINIMALIS -->
+    <div class="device-frame">
+      <div class="top-nav">
+        <button class="icon-btn" aria-label="Kembali">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="11 18 5 12 11 6"></polyline>
+          </svg>
+        </button>
+        <button class="icon-btn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="5" y1="9" x2="19" y2="9"></line>
+            <line x1="9" y1="15" x2="19" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="detail-hero">
+        <span style="font-size: 11px; opacity: 0.75;">BEST SELLER</span>
+        <span style="font-size: 18px; margin-top: 2px;">AREN LATTE</span>
+      </div>
+
+      <div class="dots-indicator" style="margin-bottom: 4px;">
+        <span class="on" style="background: var(--primary);"></span>
+        <span style="background: var(--primary-muted);"></span>
+        <span style="background: var(--primary-muted);"></span>
+        <span style="background: var(--primary-muted);"></span>
+      </div>
+
+      <h3 class="detail-title">Kopi Susu Gula Aren</h3>
+
+      <div class="meta-row">
+        <div>
+          <div class="meta-label">Stok Tersedia</div>
+          <div class="meta-val">48 Cup</div>
+        </div>
+        <div>
+          <div class="meta-label">Margin Laba</div>
+          <div class="meta-val" style="color: var(--primary);">45% (Rp 8.100)</div>
+        </div>
+      </div>
+
+      <p class="detail-desc">
+        Perpaduan espresso house-blend Arabika dengan susu segar dan gula aren organik. Prediksi AI menunjukkan lonjakan permintaan +25% pada jam 19.00.
+      </p>
+
+      <button class="btn-add-soft">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="12" y1="11" x2="12" y2="17"></line>
+          <line x1="9" y1="14" x2="15" y2="14"></line>
+        </svg>
+        Tambah ke Transaksi
+      </button>
+
+      <button class="fab-cart" title="Lihat Keranjang">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="fab-badge">2</span>
+      </button>
+    </div>
+
+    <!-- SCREEN 3: NAVIGASI / SIDEBAR GEOMETRIS -->
+    <div class="device-frame">
+      <div class="geo-circle-top"></div>
+      <div class="geo-circle-bottom"></div>
+
+      <div class="top-nav" style="justify-content: flex-end;">
+        <button class="icon-btn" style="color: #FFFFFF;" aria-label="Tutup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="drawer-list">
+        <li class="active">Transaksi Kasir</li>
+        <li>Dashboard Omset</li>
+        <li>Kelola Menu</li>
+        <li>Statistik Mingguan</li>
+        <li>Kasirify AI Chat</li>
+        <li>Laporan & Ekspor</li>
+        <li>Tutup Kasir</li>
+      </ul>
+
+      <div class="drawer-footer">
+        <a href="#">Pengaturan Outlet</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

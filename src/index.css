@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #2557F6;
+  --color-primary-dark: #1A3FB8;
+  --color-primary-soft: #EBF0FF;
+  --color-primary-muted: #DDE4FC;
+  --color-amber-accent: #FACC15;
+  --color-amber-soft: #FEF3C7;
+  --color-orange-accent: #EA580C;
+  --color-canvas: #EBF0FF;
+  --color-surface: #FFFFFF;
+  --color-ink: #111827;
+  --color-ink-sub: #6B7280;
+  --color-ink-muted: #9CA3AF;
+}
+
+:root {
+  --primary: #2557F6;
+  --primary-dark: #1A3FB8;
+  --primary-soft: #EBF0FF;
+  --primary-muted: #DDE4FC;
+  --amber: #FACC15;
+  --amber-soft: #FEF3C7;
+  --orange: #EA580C;
+  --bg-canvas: #EBF0FF;
+  --surface: #FFFFFF;
+  --text-main: #111827;
+  --text-muted: #9CA3AF;
+  --text-sub: #6B7280;
+}
+
+html {
+  scroll-behavior: auto;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  overflow-x: clip;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  overflow-x: clip;
+  margin: 0;
+}
+
+/* Kasirify Signature Elevation & Surfaces */
+.kasir-device {
+  background: var(--surface);
+  border-radius: 36px;
+  box-shadow: 0 24px 48px rgba(37, 87, 246, 0.08), 0 2px 8px rgba(17, 24, 39, 0.03);
+}
+
+.kasir-card {
+  background: var(--surface);
+  border-radius: 32px;
+  box-shadow: 0 18px 40px rgba(37, 87, 246, 0.06), 0 1px 4px rgba(17, 24, 39, 0.02);
+}
+
+.kasir-capsule-primary {
+  background: linear-gradient(180deg, #3B6AF8 0%, #2557F6 100%);
+  color: #FFFFFF;
+}
+
+.kasir-capsule-secondary {
+  background: var(--primary-soft);
+  color: var(--text-main);
+}
+
+.kasir-product-warm {
+  background: radial-gradient(circle at 30% 30%, #FFFBEB, #FDE68A 65%, #D97706 100%);
+  box-shadow: 0 14px 24px rgba(17, 24, 39, 0.16);
+}
+
+.kasir-product-cool {
+  background: radial-gradient(circle at 30% 30%, #FFFFFF, #DDE4FC 75%, #93C5FD 100%);
+  box-shadow: 0 10px 20px rgba(37, 87, 246, 0.12);
+}
+
+.kasir-product-matcha {
+  background: radial-gradient(circle at 30% 30%, #F0FDF4, #BBF7D0 65%, #16A34A 100%);
+  box-shadow: 0 12px 22px rgba(22, 163, 74, 0.16);
+}
+
+.kasir-product-pastry {
+  background: radial-gradient(circle at 30% 30%, #FFF7ED, #FDBA74 65%, #EA580C 100%);
+  box-shadow: 0 12px 22px rgba(234, 88, 12, 0.16);
+}
+
+/* Giant Kinetic Typography */
+.giant-stroke {
+  -webkit-text-stroke: 2px rgba(37, 87, 246, 0.32);
+  color: transparent;
+}
+
+.giant-stroke-dark {
+  -webkit-text-stroke: 2px rgba(17, 24, 39, 0.18);
+  color: transparent;
+}
+
+.giant-stroke-white {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25);
+  color: transparent;
+}
+
+/* Hide scrollbars cleanly in capsule tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth scan line animation for AI Smart Catalog */
+@keyframes scanBeam {
+  0%, 100% {
+    transform: translateY(-48px);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(48px);
+    opacity: 0.95;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.6s ease-in-out infinite;
+}
