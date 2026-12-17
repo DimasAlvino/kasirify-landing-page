@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { smoothScrollTo } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -110,13 +111,34 @@ export function FinalCtaFooter({ onOpenModal }: FinalCtaFooterProps) {
           </div>
 
           <div className="flex items-center gap-6">
-            <a href="#story" className="hover:text-[#2557F6] transition-colors">
+            <a
+              href="#story"
+              onClick={(e) => {
+                e.preventDefault();
+                smoothScrollTo("#story");
+              }}
+              className="hover:text-[#2557F6] transition-colors"
+            >
               Story
             </a>
-            <a href="#features" className="hover:text-[#2557F6] transition-colors">
+            <a
+              href="#features"
+              onClick={(e) => {
+                e.preventDefault();
+                smoothScrollTo("#features");
+              }}
+              className="hover:text-[#2557F6] transition-colors"
+            >
               Features
             </a>
-            <a href="#pricing" className="hover:text-[#2557F6] transition-colors">
+            <a
+              href="#pricing"
+              onClick={(e) => {
+                e.preventDefault();
+                smoothScrollTo("#pricing");
+              }}
+              className="hover:text-[#2557F6] transition-colors"
+            >
               Pricing
             </a>
             <span>© {new Date().getFullYear()} Kasirify</span>

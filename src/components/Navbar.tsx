@@ -1,7 +1,12 @@
 import { useState, useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { smoothScrollTo } from "@/lib/scroll";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface NavbarProps {
   onOpenModal: (mode: "free" | "lifetime") => void;
@@ -17,6 +22,7 @@ const NAV_LINKS = [
 export function Navbar({ onOpenModal }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("#hero");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -24,12 +30,37 @@ export function Navbar({ onOpenModal }: NavbarProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Track active section smoothly via GSAP ScrollTrigger
+  useEffect(() => {
+    const sections = ["#hero", "#story", "#features", "#pricing", "#how-it-works"];
+    const triggers: ScrollTrigger[] = [];
+
+    const timer = setTimeout(() => {
+      sections.forEach((selector) => {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: el,
+            start: "top 45%",
+            end: "bottom 45%",
+            onEnter: () => setActiveSection(selector),
+            onEnterBack: () => setActiveSection(selector),
+          })
+        );
+      });
+    }, 350);
+
+    return () => {
+      clearTimeout(timer);
+      triggers.forEach((t) => t.kill());
+    };
+  }, []);
+
   const handleNavClick = (href: string) => {
     setDrawerOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    setActiveSection(href);
+    smoothScrollTo(href);
   };
 
   return (
@@ -53,7 +84,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              handleNavClick("#hero");
             }}
             className="flex items-center gap-2.5 group"
           >
@@ -67,15 +98,23 @@ export function Navbar({ onOpenModal }: NavbarProps) {
 
           {/* Desktop Links */}
           <nav className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="px-4 py-2 rounded-full text-[13px] font-bold text-[#6B7280] hover:text-[#111827] hover:bg-[#EBF0FF] transition-colors cursor-pointer"
-              >
-                {link.label}
-              </button>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <button
+                  key={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  className={cn(
+                    "px-4 py-2 rounded-full text-[13px] font-bold transition-all duration-200 cursor-pointer",
+                    isActive
+                      ? "bg-[#EBF0FF] text-[#2557F6]"
+                      : "text-[#6B7280] hover:text-[#111827] hover:bg-[#EBF0FF]"
+                  )}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
           </nav>
 
           {/* Desktop CTAs + Geometric Drawer Trigger */}
@@ -150,7 +189,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               { label: "Freemium vs Lifetime", href: "#pricing" },
               { label: "How It Works", href: "#how-it-works" },
               { label: "Start Free Account", action: () => onOpenModal("free") },
-            ].map((item, idx) => (
+            ].map((item) => (
               <li key={item.label}>
                 <button
                   onClick={() => {
@@ -163,7 +202,9 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                   }}
                   className={cn(
                     "text-left text-[17px] font-bold transition-all hover:text-[#2557F6] hover:translate-x-1.5 cursor-pointer",
-                    idx === 0 ? "text-[#2557F6]" : "text-[#111827]"
+                    item.href && activeSection === item.href
+                      ? "text-[#2557F6]"
+                      : "text-[#111827]"
                   )}
                 >
                   {item.label}

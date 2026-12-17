@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { STORY_CHAPTERS } from "@/data/kasirifyData";
 import { cn } from "@/lib/utils";
+import { smoothScrollTo } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -97,7 +98,7 @@ export function StoryScroller() {
       const end = triggerRef.current.end;
       const targetProgress = (idx + 0.12) / STORY_CHAPTERS.length;
       const targetY = start + (end - start) * targetProgress;
-      window.scrollTo({ top: targetY, behavior: "smooth" });
+      smoothScrollTo(targetY, { duration: 0.75, ease: "power2.inOut" });
     }
   };
 

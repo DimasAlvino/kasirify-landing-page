@@ -17,6 +17,7 @@ import {
 import { AI_CHAT_PROMPTS } from "@/data/kasirifyData";
 import { Badge } from "@/components/ui/badge";
 import { cn, formatIDR } from "@/lib/utils";
+import { smoothScrollTo } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -234,7 +235,7 @@ export function FeaturesBento() {
   const scrollToWaypoint = (idx: number) => {
     const el = document.getElementById(`feature-waypoint-${idx}`);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      smoothScrollTo(el, { offsetY: 165, duration: 0.85, ease: "power3.inOut" });
     }
   };
 

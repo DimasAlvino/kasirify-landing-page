@@ -20,6 +20,7 @@ import {
   type PosMenuItem,
 } from "@/data/kasirifyData";
 import { cn, formatIDR } from "@/lib/utils";
+import { smoothScrollTo } from "@/lib/scroll";
 
 interface HeroSectionProps {
   onOpenModal: (mode: "free" | "lifetime") => void;
@@ -297,10 +298,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
               size="lg"
               variant="surface"
               className="text-[#2557F6]"
-              onClick={() => {
-                const el = document.querySelector("#pricing");
-                el?.scrollIntoView({ behavior: "smooth" });
-              }}
+              onClick={() => smoothScrollTo("#pricing")}
             >
               See Lifetime Deal
             </Button>
