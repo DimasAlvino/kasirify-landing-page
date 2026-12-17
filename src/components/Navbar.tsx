@@ -60,8 +60,8 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-[#3B6AF8] to-[#2557F6] text-white font-extrabold text-base shadow-[0_8px_18px_rgba(37,87,246,0.3)] group-hover:scale-105 transition-transform">
               K
             </span>
-            <span className="text-xl font-extrabold tracking-tight text-[#111827]">
-              Kasirify<span className="text-[#EA580C]">.</span>
+            <span className="text-xl font-extrabold tracking-tight text-[#2557F6]">
+              Kasirify<span className="text-[#2557F6]">.</span>
             </span>
           </a>
 
